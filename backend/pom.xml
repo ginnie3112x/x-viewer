@@ -1,18 +1,51 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
     <version>3.4.1</version>
+    <relativePath/>
   </parent>
   <groupId>com.ginnie3112x</groupId>
-  <artifactId>x-viewer</artifactId>
+  <artifactId>x-viewer-backend</artifactId>
   <version>0.1.0-SNAPSHOT</version>
-  <properties><java.version>17</java.version></properties>
+  <properties>
+    <java.version>17</java.version>
+    <phlox.version>0.6.1</phlox.version>
+    <phive.version>12.4.0</phive.version>
+    <phive-rules.version>4.7.4</phive-rules.version>
+  </properties>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.helger.phlox</groupId><artifactId>phlox-bom</artifactId>
+        <version>${phlox.version}</version><type>pom</type><scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.helger.phive</groupId><artifactId>phive-bom</artifactId>
+        <version>${phive.version}</version><type>pom</type><scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.helger.phive.rules</groupId><artifactId>phive-rules-bom</artifactId>
+        <version>${phive-rules.version}</version><type>pom</type><scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
   <dependencies>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
-    <dependency><groupId>com.helger.ubl</groupId><artifactId>ph-ubl21</artifactId><version>10.3.0</version></dependency>
-    <dependency><groupId>com.helger.cii</groupId><artifactId>ph-cii-d16b</artifactId><version>4.1.4</version></dependency>
+    <dependency><groupId>com.helger.phlox</groupId><artifactId>phlox-ubl</artifactId></dependency>
+    <dependency><groupId>com.helger.phlox</groupId><artifactId>phlox-cii</artifactId></dependency>
+    <dependency><groupId>com.helger.phlox</groupId><artifactId>phlox-html</artifactId></dependency>
+    <dependency><groupId>com.helger.phlox</groupId><artifactId>phlox-pdf</artifactId></dependency>
+    <dependency><groupId>com.helger.phive</groupId><artifactId>phive-xml</artifactId></dependency>
+    <dependency><groupId>com.helger.phive.rules</groupId><artifactId>phive-rules-en16931</artifactId></dependency>
+    <dependency><groupId>com.helger.phive.rules</groupId><artifactId>phive-rules-xrechnung</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
   </dependencies>
-  <build><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin></plugins></build>
+  <build>
+    <plugins>
+      <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin>
+    </plugins>
+  </build>
 </project>
